@@ -1,0 +1,3 @@
+[workspace]
+members = ["2026/rust"]
+resolver = "3"
