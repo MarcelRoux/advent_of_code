@@ -50,6 +50,15 @@ fn get_path_steps(route: &str) -> usize {
     steps
 }
 
+fn part_1(data: &Vec<String>) -> usize {
+    let steps = get_path_steps(&data[0]);
+
+    println!("Part 1");
+    println!("Total steps: {:?}", steps);
+
+    steps
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     print!("Hello, world!");
 
@@ -64,8 +73,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         println!("Line {}: {:?}", i, line);
     }
 
-    let steps = get_path_steps(&data[0]);
-    println!("Total steps: {:?}", steps);
+    part_1(&data);
 
     Ok(())
 }
