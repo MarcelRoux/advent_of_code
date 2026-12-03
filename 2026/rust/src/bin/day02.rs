@@ -25,11 +25,11 @@ fn get_step_count(current: char, target: char) -> usize {
     let current_index = COLOURS
         .iter()
         .position(|&c| c == current)
-        .expect("Current color not found in route");
+        .expect("Current colour not found in route");
     let target_index = COLOURS
         .iter()
         .position(|&c| c == target)
-        .expect("Target color not found in route.");
+        .expect("Target colour not found in route.");
 
     // Ensure no unsigned integer underflow.
     let length = COLOURS.len();
@@ -59,6 +59,71 @@ fn part_1(data: &Vec<String>) -> usize {
     steps
 }
 
+fn get_max_path_steps(route: &str) -> usize {
+    /*
+    This approach calculates the maximum steps by considering the theoretical maximum and subtracting a loss.
+
+    This is achieved by grouping the colours together to maximize their contribution (6 steps each).
+    Then arranging the groups in reverse order to minimizes the steps lost when transitioning between the different colours.
+
+    These losses accumulate without overlap, so only the colour with the smallest nonzero index matters.
+    The maximum is therefore the theoretical maximum minus the loss.
+
+    "rybryb" becomes "rrbbyy" with a total of 32.
+    since:
+        r -> 0
+        b -> 3
+        y -> 2
+    then
+        y -> 2 is the smallest nonzero index, so the loss is 6 - 2 = 4.
+    The theoretical maximum is distinct colours * observed distinct colours = 6 * 6 = 36
+    Then factoring in the loss: the maximum steps are 36 - 4 = 32.
+
+    This is equivalent to cycling through the colours where the optimization maximizes the steps between transitions.
+    "rybryb" becomes "rrbbyy":
+    since:
+        r -> r = 6
+        r -> r = 6
+        r -> b = 4
+        b -> b = 6
+        b -> y = 4
+        y -> y = 6
+    Total = 6 + 6 + 4 + 6 + 4 + 6 = 32
+    */
+    let length = COLOURS.len();
+    let mut count = 0;
+    let mut min_index = length;
+
+    for colour in route.chars() {
+        let index = COLOURS
+            .iter()
+            .position(|&c| c == colour)
+            .expect("Colour not found in route");
+
+        count += 1;
+
+        if index > 0 {
+            min_index = min_index.min(index);
+        }
+    }
+
+    let theoretical_max = count * length;
+    let loss = length - min_index;
+
+    let max_steps = theoretical_max - loss;
+
+    max_steps
+}
+
+fn part_2(data: &Vec<String>) -> usize {
+    let steps = get_max_path_steps(&data[0]);
+
+    println!("Part 2");
+    println!("Maximum steps: {:?}", steps);
+
+    steps
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     print!("Hello, world!");
 
@@ -74,6 +139,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     part_1(&data);
+    part_2(&data);
 
     Ok(())
 }
@@ -153,5 +219,22 @@ mod tests {
         let route = "rrrooyyggbbvv";
         let steps = get_path_steps(route);
         assert_eq!(steps, 53);
+    }
+
+    #[test]
+    fn test_get_max_path_steps() {
+        let cases = [
+            ("vrvbvg", 33),
+            ("groovyyoyo", 55),
+            ("roygbvroygbvroygbv", 103),
+            ("v", 5),
+            ("yb", 8),
+            ("", 0),
+            ("roygbvroyg", 55),
+        ];
+
+        for (route, expected) in cases {
+            assert_eq!(get_max_path_steps(route), expected, "{route}");
+        }
     }
 }
