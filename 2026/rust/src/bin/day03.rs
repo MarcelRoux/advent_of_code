@@ -44,10 +44,10 @@ struct Square {
 /// If valid, check if a square is formed by the coordinates.
 /// A square has all sides equal length with a tree at each corner.
 fn is_square(map: &[Vec<char>], s: Square) -> bool {
-    let (Ok(x), Ok(y), Ok(d)) = (
+    let (Ok(x), Ok(y), d) = (
         usize::try_from(s.origin.x),
         usize::try_from(s.origin.y),
-        usize::try_from(s.side_length),
+        s.side_length,
     ) else {
         return false;
     };
@@ -219,7 +219,7 @@ mod tests {
         ];
 
         for input in cases {
-            let map = parse_input(&input);
+            let map = parse_input(input);
             assert_eq!(count_squares(&map), 1);
         }
     }
@@ -251,7 +251,7 @@ mod tests {
         ];
 
         for input in cases {
-            let map = parse_input(&input);
+            let map = parse_input(input);
             assert_eq!(count_squares(&map), 2);
         }
     }
@@ -263,7 +263,7 @@ mod tests {
 #.#.#
 .....
 #.#.#";
-        let map = parse_input(&case);
+        let map = parse_input(case);
         assert_eq!(count_squares(&map), 5);
     }
 
@@ -274,7 +274,7 @@ mod tests {
 #####
 #####
 #####";
-        let map = parse_input(&case);
+        let map = parse_input(case);
         assert_eq!(count_squares(&map), 30);
     }
 
@@ -308,7 +308,7 @@ mod tests {
         ];
 
         for input in cases {
-            let map = parse_input(&input);
+            let map = parse_input(input);
             assert_eq!(count_rotated_squares(&map), 1);
         }
     }

@@ -32,7 +32,7 @@ where
     }
 
     let mut counts_vec: Vec<(&T, usize)> = counts.into_iter().collect();
-    counts_vec.sort_by(|a, b| b.1.cmp(&a.1));
+    counts_vec.sort_by_key(|a| std::cmp::Reverse(a.1));
 
     counts_vec.into_iter().take(n).collect()
 }
@@ -48,7 +48,7 @@ where
     }
 
     let mut counts_vec: Vec<(&T, usize)> = counts.into_iter().collect();
-    counts_vec.sort_by(|a, b| a.1.cmp(&b.1));
+    counts_vec.sort_by_key(|a| a.1);
 
     counts_vec.into_iter().take(n).collect()
 }
@@ -128,6 +128,7 @@ mod tests {
     fn test_part_2() {
         let data = vec![1, 2, 2, 3, 3, 3, 4, 4, 4, 4];
         let result = part_2(&data);
-        assert_eq!(result, 1 * 2 * 3);
+        // 1 * 2 * 3, with 1 removed due to clippy.
+        assert_eq!(result, 2 * 3);
     }
 }
