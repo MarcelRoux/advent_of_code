@@ -33,9 +33,9 @@ fn get_step_count(current: char, target: char) -> usize {
 
     // Ensure no unsigned integer underflow.
     let length = COLOURS.len();
-    let steps = (target_index + length - current_index - 1) % length + 1;
 
-    steps
+    // steps
+    (target_index + length - current_index - 1) % length + 1
 }
 
 fn get_path_steps(route: &str) -> usize {
@@ -50,7 +50,7 @@ fn get_path_steps(route: &str) -> usize {
     steps
 }
 
-fn part_1(data: &Vec<String>) -> usize {
+fn part_1(data: &[String]) -> usize {
     let steps = get_path_steps(&data[0]);
 
     println!("Part 1");
@@ -110,12 +110,11 @@ fn get_max_path_steps(route: &str) -> usize {
     let theoretical_max = count * length;
     let loss = length - min_index;
 
-    let max_steps = theoretical_max - loss;
-
-    max_steps
+    // max_steps
+    theoretical_max - loss
 }
 
-fn part_2(data: &Vec<String>) -> usize {
+fn part_2(data: &[String]) -> usize {
     let steps = get_max_path_steps(&data[0]);
 
     println!("Part 2");
